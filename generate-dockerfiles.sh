@@ -4,7 +4,7 @@ set -euo pipefail
 
 docker pull bfren/alpine
 
-BASE_VERSION="7.0.3"
+BASE_VERSION="7.0.4"
 echo "Base: ${BASE_VERSION}"
 
 # Alpine edition must match the one bfren-bin/unbound is compiled against
