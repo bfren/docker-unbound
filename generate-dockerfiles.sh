@@ -4,13 +4,13 @@ set -euo pipefail
 
 docker pull bfren/alpine
 
-BASE_VERSION="7.0.4"
+BASE_VERSION="7.1.0"
 echo "Base: ${BASE_VERSION}"
 
 # Alpine edition must match the one bfren-bin/unbound is compiled against
-ALPINE_EDITION="3.24"
+ALPINE_EDITION="3.25"
 UNBOUND_REVISION=`cat ./overlay/tmp/UNBOUND_REVISION`
-UNBOUND_BUILD="261125"
+UNBOUND_BUILD="261205"
 echo "Unbound ${UNBOUND_REVISION} for Alpine ${ALPINE_EDITION}"
 
 DOCKERFILE=$(docker run \
