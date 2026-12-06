@@ -42,17 +42,17 @@ dig example.com @127.0.0.1
 
 ## Tags
 
-Images are published to Docker Hub (`bfren/unbound`) and Quay.io (`quay.io/bfren/unbound`) for `linux/amd64`, `linux/arm/v7` and `linux/arm64`, with Unbound 1.26.2 on Alpine 3.24.
+Images are published to Docker Hub (`bfren/unbound`) and Quay.io (`quay.io/bfren/unbound`) for `linux/amd64`, `linux/arm/v7` and `linux/arm64`, with Unbound 1.26.2 on Alpine 3.25.
 
 | Tag                      | Example             | Use when                                   |
 | ------------------------ | ------------------- | ------------------------------------------ |
 | `latest`                 |                     | You always want the newest image           |
 | `MAJOR`                  | `4`                 | You want updates, but not breaking changes |
 | `MINOR`                  | `4.0`               | You want fixes only - **recommended**      |
-| `VERSION`                | `4.0.4`             | You want to pin this image exactly         |
+| `VERSION`                | `4.0.5`             | You want to pin this image exactly         |
 | `unboundX`, `unboundX.Y` | `unbound1.26`       | You want an Unbound version                |
 | `unboundX.Y.Z`           | `unbound1.26.2`     | You want an exact Unbound release          |
-| `unboundX.Y-VERSION`     | `unbound1.26-4.0.4` | You want to pin both                       |
+| `unboundX.Y-VERSION`     | `unbound1.26-4.0.5` | You want to pin both                       |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
