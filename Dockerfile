@@ -1,5 +1,5 @@
 # Unbound compiled for Alpine (see https://github.com/bfren/unbound)
-FROM quay.io/bfren-bin/unbound:1.26.2-261205 AS unbound
+FROM quay.io/bfren-bin/unbound:1.26.3-261209 AS unbound
 
 FROM quay.io/bfren/alpine-s6:alpine3.25-7.1.0
 

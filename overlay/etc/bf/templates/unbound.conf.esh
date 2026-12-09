@@ -1,5 +1,5 @@
 # See unbound.conf(5) man page.
-# Based on the unbound.conf example from Unbound 1.26.2.
+# Based on the unbound.conf example from Unbound 1.26.3.
 # Some of the hardening settings are taken from https://dnswatch.com/dns-docs/UNBOUND/.
 
 # The server clause sets the main parameters.

@@ -10,7 +10,7 @@ echo "Base: ${BASE_VERSION}"
 # Alpine edition must match the one bfren-bin/unbound is compiled against
 ALPINE_EDITION="3.25"
 UNBOUND_REVISION=`cat ./overlay/tmp/UNBOUND_REVISION`
-UNBOUND_BUILD="261205"
+UNBOUND_BUILD="261209"
 echo "Unbound ${UNBOUND_REVISION} for Alpine ${ALPINE_EDITION}"
 
 DOCKERFILE=$(docker run \
