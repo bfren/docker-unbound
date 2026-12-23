@@ -1,7 +1,7 @@
 # Unbound compiled for Alpine (see https://github.com/bfren/unbound)
 FROM quay.io/bfren-bin/unbound:1.26.3-261209 AS unbound
 
-FROM quay.io/bfren/alpine-s6:alpine3.25-7.1.2
+FROM quay.io/bfren/alpine-s6:alpine3.25-7.1.3
 
 LABEL org.opencontainers.image.source="https://github.com/bfren/docker-unbound"
 
