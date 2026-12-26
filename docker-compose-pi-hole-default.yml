@@ -75,6 +75,20 @@ x-unbound-env: &unbound
   #BF_UNBOUND_WAIT_LIMIT_COOKIE: 10000
 
 #======================================================================================================================
+# Unbound volumes.
+#  - BF_UNBOUND_PRIVATE_ADDRESS_ENABLE removes private addresses from public answers, so a public domain of yours that
+#    points to one (e.g. 192.168.1.20) won't resolve
+#  - to allow it, create ./v/unbound/local.conf containing these two lines (with your domain):
+#      server:
+#          private-domain: "example.com"
+#    then swap the empty volumes line below for the commented one
+#  - create the file first, and don't add :ro - either mistake stops Unbound starting
+#======================================================================================================================
+x-unbound-volumes: &unbound-volumes
+  volumes: []
+  #volumes: [ ./v/unbound/local.conf:/etc/unbound/unbound.conf.d/local.conf ]
+
+#======================================================================================================================
 # Pi-hole environment variables.
 #======================================================================================================================
 #  - Pi-hole v6 takes upstream servers by IP address, so these are the Unbound containers' fixed addresses
@@ -89,7 +103,7 @@ services:
   unbound:
     image: quay.io/bfren/unbound:4.0
     container_name: unbound
-    <<: *restart
+    <<: [*restart, *unbound-volumes]
     environment:
       <<: [*common, *unbound]
     networks:
@@ -99,7 +113,7 @@ services:
   unbound-backup:
     image: quay.io/bfren/unbound:${UNBOUND_PIN} # suggest updating this pinned version manually after each release
     container_name: unbound-backup
-    <<: *restart
+    <<: [*restart, *unbound-volumes]
     environment:
       <<: [*common, *unbound]
     networks:
